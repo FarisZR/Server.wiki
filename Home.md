@@ -25,7 +25,7 @@ Ubuntu auto updates have been set up to apply upgrades at 22 UTC
 
 https://wiki.debian.org/UnattendedUpgrades
 
-steps to setup upgrades at 20:00 Local(UTC) Server time, so 22:00 CET:
+steps to setup upgrades at 18:00 Local(UTC) Server time, so 20:00 CET:
 
 - sudo systemctl edit apt-daily-upgrade.timer
 
@@ -36,7 +36,7 @@ add this between the comment lines
 
 OnCalendar=
 
-OnCalendar=20:00
+OnCalendar=18:00
 
 RandomizedDelaySec=0
 ```
