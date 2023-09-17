@@ -21,7 +21,7 @@ sudo tailscale up --ssh
 
 ### Ubuntu Linux
 
-Ubuntu auto updates have been set up to apply upgrades at 22 UTC
+Ubuntu auto updates have been set up to apply upgrades at 20 UTC
 
 https://wiki.debian.org/UnattendedUpgrades
 
