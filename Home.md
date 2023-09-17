@@ -36,7 +36,7 @@ add this between the comment lines
 
 OnCalendar=
 
-OnCalendar=22:00
+OnCalendar=20:00
 
 RandomizedDelaySec=0
 ```
