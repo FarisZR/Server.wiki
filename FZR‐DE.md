@@ -21,11 +21,11 @@ sudo tailscale up --ssh
 
 ### Ubuntu Linux
 
-Ubuntu auto updates have been set up to apply upgrades at 20 UTC
+Ubuntu auto updates have been set up to apply upgrades at 20 CEST
 
 https://wiki.debian.org/UnattendedUpgrades
 
-steps to setup upgrades at 18:00 Local(UTC) Server time, so 20:00 CET:
+steps to setup upgrades at 18:00 Local(UTC) Server time, so 20:00 CEST:
 
 - sudo systemctl edit apt-daily-upgrade.timer
 
@@ -56,3 +56,17 @@ then follow this guide:
 ## Enable IPv6
 
 https://blog.51sec.org/2021/09/enable-ipv6-on-oracle-cloud.html
+
+## Enable IPv6 in the docker bridge network
+https://docs.docker.com/config/daemon/ipv6/#use-ipv6-for-the-default-bridge-network/
+
+/etc/docker/daemon.json
+```json
+{
+  "ipv6": true,
+  "fixed-cidr-v6": "fd00::/80",
+  "experimental": true,
+  "ip6tables": true,
+  "userns-remap": "ubuntu"
+}
+```
