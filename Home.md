@@ -82,3 +82,5 @@ https://docs.docker.com/config/daemon/ipv6/#use-ipv6-for-the-default-bridge-netw
 }
 ```
 i disabled userland-proxy because native iptables networking should be much faster, without too many issues.
+https://franckpachot.medium.com/high-cpu-usage-in-docker-proxy-with-chatty-database-application-disable-userland-proxy-415ffa064955
+https://github.com/moby/moby/issues/14856
