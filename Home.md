@@ -1,14 +1,12 @@
-CPU: 1vCPU
+CPU: 6vCPU
 
-Arch: ARM64/v8
+Arch: aarch64
 
-Ram: 6 GB
+Ram: 8 GB
 
-Host: Oracle Cloud
+Location: Deutschland
 
-Location: Frankfurt, Deutschland
-
-OS: Ubuntu 22.04
+OS: RHEL 9
 
 ## Tailscale setup
 
@@ -18,44 +16,6 @@ sudo tailscale up --ssh
 ```
 
 ## Auto updates
-
-### Ubuntu Linux
-
-Ubuntu auto updates have been set up to apply upgrades at 20 CEST
-
-https://wiki.debian.org/UnattendedUpgrades
-
-steps to setup upgrades at 18:00 Local(UTC) Server time, so 20:00 CEST:
-
-- sudo systemctl edit apt-daily-upgrade.timer
-
-add this between the comment lines
-
-```
-[Timer]
-
-OnCalendar=
-
-OnCalendar=18:00
-
-RandomizedDelaySec=0
-```
-
-- sudo systemctl restart apt-daily-upgrade.timer
-
-- sudo systemctl status apt-daily-upgrade.timer
-
-check when the services are going to be activated
-
-then follow this guide:
-
-<https://linuxiac.com/how-to-set-up-automatic-updates-on-debian/>
-
-**add `"Docker:${distro_codename}"` and `"Tailscale:${distro_codename}"` to allowed origins to update docker and Tailscale**
-
-## Enable IPv6
-
-https://blog.51sec.org/2021/09/enable-ipv6-on-oracle-cloud.html
 
 ## Enable IPv6 in docker
 https://docs.docker.com/config/daemon/ipv6/#use-ipv6-for-the-default-bridge-network/
@@ -77,10 +37,6 @@ https://docs.docker.com/config/daemon/ipv6/#use-ipv6-for-the-default-bridge-netw
     { "base": "172.28.0.0/14", "size": 16 },
     { "base": "192.168.0.0/16", "size": 20 },
     { "base": "fda9:3e09::/104", "size": 112 }
-  ],
-  "userland-proxy": false
+  ]
 }
 ```
-i disabled userland-proxy because native iptables networking should be much faster, without too many issues.
-https://franckpachot.medium.com/high-cpu-usage-in-docker-proxy-with-chatty-database-application-disable-userland-proxy-415ffa064955
-https://github.com/moby/moby/issues/14856
