@@ -1,12 +1,12 @@
-CPU: 6vCPU
+CPU: 4vCPU
 
-Arch: aarch64
+Arch: AMD64
 
 Ram: 8 GB
 
-Location: Deutschland
+Location: Germany
 
-OS: RHEL 9
+OS: Debian 12
 
 ## Tailscale setup
 
